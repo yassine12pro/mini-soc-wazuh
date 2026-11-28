@@ -1,0 +1,17 @@
+# Secrets : ne jamais commiter
+*.env
+*.key
+*.pem
+*.pass
+secrets/
+wazuh-install-files.tar
+
+# Disques et exports de VM
+*.vdi
+*.vmdk
+*.ova
+*.iso
+
+# Divers
+.DS_Store
+Thumbs.db
