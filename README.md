@@ -1,6 +1,10 @@
 # Mini-SOC Wazuh : Projet 14 (Mastère CCDAD, ISET Sousse)
 
-Binôme : yassine belkhiria , arafet ben tekaya
+Binôme : Yassine BELKHIRIA , Arafet BEN TEKAYA
+
+## How to get started
+
+
 
 ## Architecture
 (schéma à venir)
