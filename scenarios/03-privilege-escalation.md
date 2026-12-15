@@ -4,8 +4,8 @@
 Vérifier la capacité de Wazuh à détecter des tentatives d'élévation de privilèges (`sudo`, `su`) menées depuis un compte compromis.
 
 ## Contexte
-- **Attaquant** : Kali Linux, connecté en SSH avec le compte `testuser` compromis lors du scénario 1
-- **Cible** : Ubuntu 24.04.3, agent Wazuh
+- **Attaquant** : Kali Linux, connecté en SSH avec le compte `testuser` compromis lors du scénario 1 (On a le pouvoire de connecter a `testuser` après avoir éliminer le bloc de l'active-reponse par les commandes `firewall-drop` dans `/var/ossec/etc/ossec.conf` qui est le fichier de configuration de wazuh manager).
+- **Cible** : Ubuntu 24.04.5, agent Wazuh
 - **Compte utilisé** : `testuser` (sans droits sudo)
 
 Ce scénario poursuit le fil narratif du scénario 1 : l'attaquant, ayant obtenu les identifiants `testuser` / `azerty123` par force brute, se connecte en SSH puis tente d'étendre ses privilèges.
