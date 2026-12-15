@@ -16,11 +16,11 @@ nmap -sV -p- 192.168.56.102                  # détection de versions, tous les 
 nmap -A -T4 192.168.56.102                   # scan agressif (OS, versions, scripts)
 ```
 
-![Exécution des scans Nmap depuis Kali](..\captures\02-scan_nmap1.png)
+![Exécution des scans Nmap depuis Kali](../captures/02-scan_nmap1.png)
 
-![Exécution des scans Nmap depuis Kali](..\captures\02-scan_nmap2.png)
+![Exécution des scans Nmap depuis Kali](../captures/02-scan_nmap2.png)
 
-![Exécution des scans Nmap depuis Kali](..\captures\02-scan_nmap3.png)
+![Exécution des scans Nmap depuis Kali](../captures/02-scan_nmap3.png)
 
 ## Résultat dans le dashboard Wazuh
 

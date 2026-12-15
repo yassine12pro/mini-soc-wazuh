@@ -24,7 +24,7 @@ Résultat Hydra :
 1 of 1 target successfully completed, 1 valid password found
 ```
 
-![Résultat Hydra](..\captures\01-force_brute_ssh_attack_from_kali.png)
+![Résultat Hydra](../captures/01-force_brute_ssh_attack_from_kali.png)
 
 ## Chronologie observée dans le dashboard (Threat Hunting)
 
@@ -39,7 +39,7 @@ Résultat Hydra :
 | 09.9 | 5760 | 5 | sshd: authentication failed |
 | 09.9 | 5502 | 3 | PAM: Login session closed |
 
-![Dashboard Wazuh — Threat Hunting](..\captures\01-force_brute_ssh_dashboar_detection.png)
+![Dashboard Wazuh — Threat Hunting](../captures/01-force_brute_ssh_dashboar_detection.png)
 
 ## Résultats
 
