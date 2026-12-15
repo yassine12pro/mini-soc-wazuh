@@ -5,7 +5,7 @@ Vérifier la capacité de Wazuh à détecter un scan de ports et de services dep
 
 ## Contexte
 - **Attaquant** : Kali Linux (`192.168.56.103`)
-- **Cible** : Ubuntu 24.04.3, agent Wazuh (`192.168.56.102`)
+- **Cible** : Ubuntu 24.04.5, agent Wazuh (`192.168.56.102`)
 - **Outil** : Nmap
 
 ## Commandes d'attaque
@@ -16,15 +16,15 @@ nmap -sV -p- 192.168.56.102                  # détection de versions, tous les 
 nmap -A -T4 192.168.56.102                   # scan agressif (OS, versions, scripts)
 ```
 
-![Exécution des scans Nmap depuis Kali](..\captures\scan_nmap1.png)
+![Exécution des scans Nmap depuis Kali](..\captures\02-scan_nmap1.png)
 
-![Exécution des scans Nmap depuis Kali](..\captures\scan_nmap2.png)
+![Exécution des scans Nmap depuis Kali](..\captures\02-scan_nmap2.png)
 
-![Exécution des scans Nmap depuis Kali](..\captures\scan_nmap3.png)
+![Exécution des scans Nmap depuis Kali](..\captures\02-scan_nmap3.png)
 
 ## Résultat dans le dashboard Wazuh
 
-Aucun événement correspondant aux scans n'est apparu dans **Threat Hunting** pour l'agent `ubuntu-24.04.3`, quelle que soit la variante de scan utilisée (`-sS`, `-sV -p-`, `-A -T4`).
+Aucun événement correspondant aux scans n'est apparu dans **Threat Hunting** pour l'agent `ubuntu-24.04.5`, quelle que soit la variante de scan utilisée (`-sS`, `-sV -p-`, `-A -T4`).
 
 | Critère | Résultat |
 |---|---|

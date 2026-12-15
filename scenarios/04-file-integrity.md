@@ -4,7 +4,7 @@
 Vérifier la capacité du module `syscheck` de Wazuh à détecter en temps réel la modification de fichiers systèmes sensibles, simulant un attaquant ayant déjà obtenu les privilèges root.
 
 ## Contexte
-- **Cible** : Ubuntu 24.04.3, agent Wazuh (`192.168.56.102`)
+- **Cible** : Ubuntu 24.04.5, agent Wazuh (`192.168.56.102`)
 - **Compte utilisé** : compte admin local (`arafet`), simulant un attaquant ayant déjà élevé ses privilèges par un autre moyen (le compte `testuser` du scénario 3 n'ayant pas sudo)
 - **Configuration préalable** : ajout de `/etc/shadow` et `/etc/ssh/sshd_config` à la surveillance `syscheck` en mode temps réel (`realtime="yes"`), confirmé dans les logs de l'agent :
   ```
