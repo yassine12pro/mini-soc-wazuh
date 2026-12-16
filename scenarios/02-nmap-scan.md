@@ -16,11 +16,11 @@ nmap -sV -p- 192.168.56.102                  # détection de versions, tous les 
 nmap -A -T4 192.168.56.102                   # scan agressif (OS, versions, scripts)
 ```
 
-![Exécution des scans Nmap depuis Kali](../captures/02-scan_nmap1.png)
+![Exécution des scans Nmap depuis Kali](./captures/02-scan_nmap1.png)
 
-![Exécution des scans Nmap depuis Kali](../captures/02-scan_nmap2.png)
+![Exécution des scans Nmap depuis Kali](./captures/02-scan_nmap2.png)
 
-![Exécution des scans Nmap depuis Kali](../captures/02-scan_nmap3.png)
+![Exécution des scans Nmap depuis Kali](./captures/02-scan_nmap3.png)
 
 ## Résultat dans le dashboard Wazuh
 
@@ -60,3 +60,32 @@ Cette limite n'a pas été corrigée dans le temps imparti du projet (faute de t
 - A.8.16 — Surveillance des activités (limite constatée : couverture incomplète du périmètre réseau)
 - A.8.9 — Gestion de la configuration (visibilité réseau à renforcer)
 - A.5.7 — Renseignement sur les menaces (justifie l'ajout d'un IDS réseau en évolution future)
+
+
+## Mise à jour — Détection via Suricata (IDS réseau complémentaire)
+
+### Correctif apporté
+Installation de Suricata sur l'agent Ubuntu, intégré à Wazuh via lecture de `/var/log/suricata/eve.json`.
+Les règles par défaut (ET/Emerging Threats) ne détectant pas un scan SYN furtif (absence de payload),
+une règle locale à seuil a été ajoutée :
+
+​```
+alert tcp any any -> $HOME_NET any (msg:"LOCAL Possible Port Scan (SYN flood from single source)";
+flags:S; threshold:type threshold, track by_src, count 20, seconds 10;
+classtype:attempted-recon; sid:9000001; rev:1;)
+​```
+
+### Résultat après correctif
+| Critère | Avant (Wazuh seul) | Après (Wazuh + Suricata) |
+|---|---|---|
+| Détection du scan SYN | ❌ Non détecté | ✅ Détecté (règle locale 9000001) |
+| Visibilité réseau | Aucune (HIDS seul) | Inspection du trafic réseau en temps réel |
+
+#### Wazuh dashboard affiche les alertes detecté par suricata :
+![Wazuh dashboard affiche les alertes detecté par suricata](./captures/02-suricata_alerts_in_wazuh_dashboard.png)
+
+
+### Enseignement
+Un IDS réseau ne suffit pas "out of the box" face à un scan furtif sans payload : les règles de
+signatures standard (contenu applicatif) ne s'appliquent pas aux simples paquets SYN. Une règle à
+seuil (comptage de SYN par source sur une fenêtre de temps) a été nécessaire pour combler cette limite.

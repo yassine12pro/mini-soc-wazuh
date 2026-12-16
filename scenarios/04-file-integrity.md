@@ -12,7 +12,7 @@ Vérifier la capacité du module `syscheck` de Wazuh à détecter en temps réel
   2026/11/30 03:27:55 wazuh-syscheckd: INFO: (6016): Directory set for real time monitoring: '/etc/ssh/sshd_config'.
   ```
 
-![Configuration et redémarrage de l'agent](../captures/04-agent-config.png)
+![Configuration et redémarrage de l'agent](./captures/04-agent-config.png)
 
 ## Commandes d'attaque
 
@@ -24,7 +24,7 @@ sudo sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh
 
 Ces trois actions simulent un scénario de post-exploitation typique : exfiltration du fichier des comptes, création d'un compte caché avec UID 0 (donc privilèges root) dans `/etc/passwd`, et affaiblissement de la configuration SSH pour permettre une reconnexion future en root.
 
-![Commandes exécutées sur l'Ubuntu](../captures/04-file-modification.png)
+![Commandes exécutées sur l'Ubuntu](./captures/04-file-modification.png)
 
 ## Chronologie observée dans le dashboard (Threat Hunting)
 
@@ -40,7 +40,7 @@ Ces trois actions simulent un scénario de post-exploitation typique : exfiltrat
 | 34:59.7 | 5402 | 3 | Successful sudo to ROOT executed |
 | 34:59.7 | 5501/5502 | 3 | PAM: Login session opened/closed |
 
-![Dashboard Wazuh — Threat Hunting](../captures/04-dashboard-events.png)
+![Dashboard Wazuh — Threat Hunting](./captures/04-dashboard-events.png)
 
 ### Détail d'un événement d'intégrité (règle 550)
 
@@ -58,7 +58,7 @@ rule.description : Integrity checksum changed.
 rule.gdpr      : II_5.1.f
 ```
 
-![Détail de l'événement d'intégrité (règle 550)](../captures/04-event550-detailed.png)
+![Détail de l'événement d'intégrité (règle 550)](./captures/04-event550-detailed.png)
 
 ## Résultats
 

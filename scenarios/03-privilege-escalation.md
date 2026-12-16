@@ -19,7 +19,7 @@ sudo cat /etc/shadow
 su root
 ```
 
-![Session Kali — tentatives d'élévation de privilèges](../captures/03-kali-privilege-escalation.png)
+![Session Kali — tentatives d'élévation de privilèges](./captures/03-kali-privilege-escalation.png)
 
 Résultat côté Kali :
 ```
@@ -45,7 +45,7 @@ su: Authentication failure
 | 46.4 | 5503 | 5 | PAM: User login failed |
 | 46.4 | 5301 | 5 | User missed the password to change UID (user id) |
 
-![Dashboard Wazuh — Threat Hunting](../captures/03-dashboard-events.png)
+![Dashboard Wazuh — Threat Hunting](./captures/03-dashboard-events.png)
 
 ## Résultats
 
