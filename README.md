@@ -145,6 +145,9 @@ mini-soc-wazuh/
 │   └── fiche-reflexe-reponse-incident.md
 ├── scripts/
 │   └── install-suricata-wazuh.sh
+├── docs/
+│   ├── presentation-mini-soc.pptx
+│   └── rapport-mini-soc.docx
 └── README.md
 ```
 
